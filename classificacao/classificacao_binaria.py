@@ -66,7 +66,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 CSV_CORE = RAIZ / "dataset" / "healthsync_nhanes_2021_2023_core.csv"
 CSV_JEJUM = RAIZ / "dataset" / "healthsync_nhanes_2021_2023_fasting.csv"
 CSV_V2 = RAIZ / "dataset" / "healthsync_classificacao_v2.csv"
-SAIDA = RAIZ / "modelos" / "classificacao_binaria"
+SAIDA = RAIZ / "resultados" / "classificacao_binaria"
 
 LIMIAR_HBA1C = 5.7
 SEMENTE = 42

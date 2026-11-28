@@ -13,7 +13,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "modelos" / "clusterizacao"
+BASE = ROOT / "resultados" / "clusterizacao"
 AUDITORIA = BASE / "analise_hdbscan_outliers"
 DADOS = pd.read_csv(BASE / "healthsync_perfis_cardiometabolicos.csv")
 METRICAS = pd.read_csv(BASE / "metricas_kmeans_por_estrato.csv")
@@ -36,7 +36,7 @@ VARIAVEIS = {
 }
 
 # Configurações selecionadas do DBSCAN no notebook original.
-# Fonte: modelos/clusterizacao/clusterizacao_healthsync_final.ipynb,
+# Fonte: resultados/clusterizacao/clusterizacao_healthsync_final.ipynb,
 # seção 5.3. O menor grupo foi 4, 4 e 5, respectivamente.
 # Esses resultados NÃO são recalculados pela página.
 DBSCAN_NOTEBOOK = {
@@ -276,7 +276,7 @@ layout = html.Div(
 
         # Fonte dos dados
         html.P(
-            "Fonte: modelos/clusterizacao/"
+            "Fonte: resultados/clusterizacao/"
             "healthsync_perfis_cardiometabolicos.csv "
             "e metricas_kmeans_por_estrato.csv. "
             "Resultados provenientes do notebook "
@@ -730,7 +730,7 @@ def aviso_auditoria(mensagem):
             html.P(mensagem),
             html.P(
                 "Gere-os com: python "
-                "modelos/clusterizacao/analise_hdbscan_outliers.py"
+                "resultados/clusterizacao/analise_hdbscan_outliers.py"
             ),
         ],
         className="cl-audit-warning",

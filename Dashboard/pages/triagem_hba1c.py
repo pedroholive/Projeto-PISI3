@@ -16,12 +16,12 @@ from dash import Input, Output, callback, dcc, html
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PASTA = ROOT / "modelos" / "classificacao_binaria"
+PASTA = ROOT / "resultados" / "classificacao_binaria"
 ARQUIVO_METRICAS = PASTA / "metricas_binaria.csv"
 ARQUIVO_IMPORTANCIA = PASTA / "importancia_variaveis.csv"
 ARQUIVO_ROC = PASTA / "curvas_roc.png"
-PASTA_SHAP = ROOT / "modelos" / "explicabilidade_shap"
-PASTA_JUSTICA = ROOT / "modelos" / "avaliacao_justica"
+PASTA_SHAP = ROOT / "resultados" / "shap"
+PASTA_JUSTICA = ROOT / "resultados" / "justica"
 
 VISOES_SHAP = {
     "shap_global.png": "Importância global",
@@ -582,8 +582,8 @@ layout = html.Div(
             className="cf-info",
         ),
         html.P(
-            "Fontes: modelos/classificacao_binaria/, "
-            "modelos/explicabilidade_shap/ e modelos/avaliacao_justica/. "
+            "Fontes: resultados/classificacao_binaria/, "
+            "resultados/shap/ e resultados/justica/. "
             "Resultados gerados pelos scripts em classificacao/.",
             className="cf-source",
         ),

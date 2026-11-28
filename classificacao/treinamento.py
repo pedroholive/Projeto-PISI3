@@ -35,7 +35,7 @@ from classificacao.preparacao_dados import (
 DIRETORIO_MODELOS = (
     Path(__file__).resolve().parents[1]
     / "modelos"
-    / "modelosclassificacao"
+    / "classificacao"
 )
 
 

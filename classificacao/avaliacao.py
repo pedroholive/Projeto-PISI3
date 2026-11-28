@@ -46,15 +46,15 @@ from classificacao.treinamento import DIRETORIO_MODELOS
 
 DIRETORIO_RESULTADOS = (
     Path(__file__).resolve().parents[1]
-    / "modelos"
-    / "avaliacao_classificacao"
+    / "resultados"
+    / "classificacao"
 )
 
 # Artefatos do K-Means usados para gerar o alvo (perfil_id).
 DIRETORIO_MODELOS_KMEANS = (
     Path(__file__).resolve().parents[1]
     / "modelos"
-    / "modelosclusterizacao"
+    / "clusterizacao"
 )
 
 

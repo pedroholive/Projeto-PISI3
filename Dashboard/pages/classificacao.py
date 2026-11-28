@@ -20,9 +20,9 @@ from dash import Input, Output, State, callback, dcc, html
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PASTA_AVALIACAO = ROOT / "modelos" / "avaliacao_classificacao"
+PASTA_AVALIACAO = ROOT / "resultados" / "classificacao"
 ARQUIVO_CSV = PASTA_AVALIACAO / "metricas_classificacao.csv"
-PASTA_JSON = ROOT / "modelos" / "modelosclassificacao" / "resultados"
+PASTA_JSON = ROOT / "modelos" / "classificacao" / "resultados"
 
 ESTRATOS = {
     "estrato_1": ("HbA1c < 5.7", "HbA1c < 5,7%", 1),
@@ -429,7 +429,7 @@ layout = html.Div(
             className="cf-info",
         ),
         html.P(
-            "Fonte: modelos/avaliacao_classificacao/metricas_classificacao.csv "
+            "Fonte: resultados/classificacao/metricas_classificacao.csv "
             "e demais arquivos exportados pela avaliação.",
             className="cf-source",
         ),

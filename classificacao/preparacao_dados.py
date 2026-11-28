@@ -31,7 +31,7 @@ from sklearn.model_selection import train_test_split
 # Caminho padrão da base clusterizada.
 CAMINHO_DATASET = (
     Path(__file__).resolve().parents[1]
-    / "modelos"
+    / "resultados"
     / "clusterizacao"
     / "healthsync_perfis_cardiometabolicos.csv"
 )

@@ -115,7 +115,7 @@ def main():
             f"(erro máximo={erro_max:.5g}). Verifique a versão do SHAP."
         )
 
-    saida = RAIZ / "modelos" / "explicabilidade_shap" / args.populacao
+    saida = RAIZ / "resultados" / "shap" / args.populacao
     saida.mkdir(parents=True, exist_ok=True)
 
     # Valores originais (podem incluir ausências, exibidas como NaN).

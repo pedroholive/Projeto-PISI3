@@ -41,11 +41,11 @@ from classificacao_l5.preparacao_l5 import (
 RAIZ_PROJETO = Path(__file__).resolve().parents[1]
 
 PASTA_MODELOS = (
-    RAIZ_PROJETO / "modelos" / "classificacao_L5"
+    RAIZ_PROJETO / "modelos" / "l5"
 )
 
 PASTA_AVALIACAO = (
-    RAIZ_PROJETO / "modelos" / "avaliacao_L5"
+    RAIZ_PROJETO / "resultados" / "l5"
 )
 
 PASTA_MATRIZES = (

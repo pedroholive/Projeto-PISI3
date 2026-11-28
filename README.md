@@ -374,15 +374,16 @@ Projeto-PISI3/
 ├── dataset/
 │   └── healthsync_nhanes_2021_2023_core.csv
 │
-└── modelos/
-    ├── classificacao_L5/
-    │   ├── versao_A_regressao_logistica.joblib
-    │   ├── versao_A_random_forest.joblib
-    │   ├── versao_B_regressao_logistica.joblib
-    │   ├── versao_B_random_forest.joblib
-    │   └── metadados_l5.json
-    │
-    └── avaliacao_L5/
+├── modelos/
+│   └── l5/
+│       ├── versao_A_regressao_logistica.joblib
+│       ├── versao_A_random_forest.joblib
+│       ├── versao_B_regressao_logistica.joblib
+│       ├── versao_B_random_forest.joblib
+│       └── metadados_l5.json
+│
+└── resultados/
+    └── l5/
         ├── validacao_cruzada_l5.csv
         ├── validacao_cruzada_folds_l5.csv
         ├── metricas_teste_l5.csv
@@ -487,7 +488,7 @@ A página **Atribuição de Subperfil** apresenta:
 
 As métricas são carregadas a partir do arquivo:
 
-`modelos/avaliacao_classificacao/metricas_classificacao.csv`
+`resultados/classificacao/metricas_classificacao.csv`
 
 A página preserva a rota `/classificacao` por compatibilidade.
 

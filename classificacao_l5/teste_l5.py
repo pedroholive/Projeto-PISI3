@@ -33,8 +33,8 @@ from classificacao_l5.treinamento_l5 import (
 
 RAIZ = Path(__file__).resolve().parents[1]
 
-MODELOS = RAIZ / "modelos" / "classificacao_L5"
-AVALIACAO = RAIZ / "modelos" / "avaliacao_L5"
+MODELOS = RAIZ / "modelos" / "l5"
+AVALIACAO = RAIZ / "resultados" / "l5"
 
 COMBINACOES = [
     (versao, algoritmo)

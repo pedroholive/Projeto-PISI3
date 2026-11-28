@@ -45,8 +45,8 @@ RAIZ_PROJETO = Path(__file__).resolve().parents[1]
 
 PASTA_SAIDA = (
     RAIZ_PROJETO
-    / "modelos"
-    / "avaliacao_L5"
+    / "resultados"
+    / "l5"
     / "comparacao_integrante2"
 )
 

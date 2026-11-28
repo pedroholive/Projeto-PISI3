@@ -2,7 +2,7 @@
 """HealthSync/PISI3 — HDBSCAN e outliers multivariados.
 
 Execução na raiz do repositório:
-    python modelos/clusterizacao/analise_hdbscan_outliers.py
+    python resultados/clusterizacao/analise_hdbscan_outliers.py
 
 Não altera os perfis do K-Means.
 Requer scikit-learn >= 1.3.
@@ -28,7 +28,8 @@ from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import RobustScaler
 
 
-PASTA = Path(__file__).resolve().parent
+RAIZ = Path(__file__).resolve().parents[2]
+PASTA = RAIZ / "resultados" / "clusterizacao"
 ORIGEM = PASTA / "healthsync_perfis_cardiometabolicos.csv"
 SAIDA = PASTA / "analise_hdbscan_outliers"
 

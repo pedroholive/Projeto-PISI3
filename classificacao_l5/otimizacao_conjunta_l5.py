@@ -46,7 +46,7 @@ from classificacao_l5.otimizacao_limiar_l5 import (
 from classificacao_l5.comparacao_algoritmos_l5 import PASTA_SAIDA, SEMENTE
 
 RAIZ = Path(__file__).resolve().parents[1]
-PASTA_MODELOS = RAIZ / "modelos" / "classificacao_L5" / "candidatos_integrante2"
+PASTA_MODELOS = RAIZ / "modelos" / "l5" / "candidatos_integrante2"
 RECALL_MINIMO = 0.65  # Objetivo exploratorio, nao requisito clinico
 FOLDS_EXTERNOS = 3
 FOLDS_INTERNOS = 3

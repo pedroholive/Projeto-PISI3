@@ -172,7 +172,7 @@ def main():
         }
         linhas += medir_por_subgrupo(nome, yte, prob, grupos)
 
-    saida = RAIZ / "modelos" / "avaliacao_justica" / args.populacao
+    saida = RAIZ / "resultados" / "justica" / args.populacao
     saida.mkdir(parents=True, exist_ok=True)
     tabela = pd.DataFrame(linhas)
     tabela.to_csv(saida / "justica_por_grupos.csv", index=False)
