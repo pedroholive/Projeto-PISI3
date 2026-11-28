@@ -64,9 +64,9 @@ ESTRATOS = [
 
 # Quantidade esperada de clusters por estrato.
 CLUSTERS_ESPERADOS = {
-    "HbA1c < 5.7": 2,
-    "5.7 <= HbA1c < 6.5": 6,
-    "HbA1c >= 6.5": 2,
+    "HbA1c < 5.7": 3,
+    "5.7 <= HbA1c < 6.5": 5,
+    "HbA1c >= 6.5": 3,
 }
 
 
@@ -199,12 +199,13 @@ def preparar_estratos(df):
         print(f"Participantes: {len(subset)}")
         print(subset["perfil_global"].value_counts())
 
-    # Confere os dez perfis globais.
+    # Confere o total de perfis globais.
     total_perfis = df["perfil_global"].nunique()
+    esperado_total = sum(CLUSTERS_ESPERADOS.values())
 
-    if total_perfis != 10:
+    if total_perfis != esperado_total:
         raise ValueError(
-            f"Esperados 10 perfis; encontrados {total_perfis}."
+            f"Esperados {esperado_total} perfis; encontrados {total_perfis}."
         )
 
     # Garante que nenhum registro foi perdido.

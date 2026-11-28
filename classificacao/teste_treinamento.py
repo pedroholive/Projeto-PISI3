@@ -74,7 +74,7 @@ def test_quantidade_classes(modelos_treinados):
 
     modelos, _ = modelos_treinados
 
-    esperados = [2, 6, 2]
+    esperados = [3, 5, 3]
 
     for estrato, quantidade in zip(ESTRATOS, esperados):
 

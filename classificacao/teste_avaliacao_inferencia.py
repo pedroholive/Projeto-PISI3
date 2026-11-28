@@ -25,7 +25,7 @@ def test_carregamento_modelos(modelos):
 
 def test_quantidade_classes(modelos):
     """Confere a quantidade de perfis por estrato."""
-    esperados = [2, 6, 2]
+    esperados = [3, 5, 3]
 
     for estrato, esperado in zip(ESTRATOS, esperados):
         assert len(modelos[estrato].classes_) == esperado
