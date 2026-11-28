@@ -47,7 +47,7 @@ def test_quantidade_clusters(dados_preparados):
     _, estratos = dados_preparados
 
     # Quantidades esperadas de perfis.
-    esperados = [2, 6, 2]
+    esperados = [3, 5, 3]
 
     # Confere os perfis em cada grupo.
     for estrato, esperado in zip(ESTRATOS, esperados):

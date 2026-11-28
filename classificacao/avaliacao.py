@@ -262,10 +262,13 @@ def avaliar_kmeans_direto(artefatos, splits, mapeamentos):
         X_test = splits[estrato]["X_test"]
         y_test = splits[estrato]["y_test"]
 
-        # Escalona as entradas com o scaler original do K-Means.
         X_scaled = artefato["scaler"].transform(
             X_test[artefato["features"]]
         )
+
+        # Reduz com o PCA, quando o artefato tiver (clusterização nova).
+        if "pca" in artefato:
+            X_scaled = artefato["pca"].transform(X_scaled)
 
         # Reatribui os clusters sem nenhum treinamento novo.
         clusters = artefato["modelo"].predict(X_scaled)
