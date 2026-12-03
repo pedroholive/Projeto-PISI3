@@ -250,7 +250,7 @@ Diferentemente do modelo anterior de **Atribuição de Subperfil**, que reproduz
 
 **Fonte:** NHANES 2021–2023.
 
-**Arquivo utilizado:** `dataset/healthsync_nhanes_2021_2023_core.csv`
+**Arquivo utilizado:** `dataset/healthsync_nhanes_2021_2023_core.parquet`
 
 Foram selecionados apenas participantes com `diabetes_informado == "Nao"`. As categorias `Sim` e `Borderline` não foram incluídas.
 
@@ -372,7 +372,9 @@ Projeto-PISI3/
 │   └── teste_l5.py
 │
 ├── dataset/
-│   └── healthsync_nhanes_2021_2023_core.csv
+│   ├── healthsync_nhanes_2021_2023_core.parquet
+│   ├── healthsync_nhanes_2021_2023_fasting.parquet
+│   └── healthsync_classificacao_v2.parquet
 │
 ├── modelos/
 │   └── l5/

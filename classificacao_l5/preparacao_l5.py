@@ -22,7 +22,7 @@ RAIZ_PROJETO = Path(__file__).resolve().parents[1]
 CAMINHO_DATASET = (
     RAIZ_PROJETO
     / "dataset"
-    / "healthsync_nhanes_2021_2023_core.csv"
+    / "healthsync_nhanes_2021_2023_core.parquet"
 )
 
 ALVO_ORIGINAL = "hba1c"
@@ -62,10 +62,7 @@ def carregar_dados(caminho=CAMINHO_DATASET):
             f"Base CORE não encontrada: {caminho}"
         )
 
-    return pd.read_csv(
-        caminho,
-        low_memory=False,
-    )
+    return pd.read_parquet(caminho)
 
 
 # =========================================================
