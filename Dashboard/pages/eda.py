@@ -19,10 +19,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = (
     PROJECT_ROOT
     / "dataset"
-    / "healthsync_nhanes_2021_2023_core.csv"
+    / "healthsync_nhanes_2021_2023_core.parquet"
 )
 
-df = pd.read_csv(DATA_PATH)
+df = pd.read_parquet(DATA_PATH)
 
 
 def filtrar_dados(sexo):

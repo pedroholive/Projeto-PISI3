@@ -3,7 +3,7 @@
 O usuário preenche variáveis clínicas e vê a probabilidade estimada de
 HbA1c >= 5,7%. É um APOIO à triagem (quem vale a pena encaminhar para exame),
 não um diagnóstico. Os modelos são treinados na primeira utilização, a partir
-de dataset/healthsync_classificacao_v2.csv, e ficam em cache.
+de dataset/healthsync_classificacao_v2.parquet, e ficam em cache.
 """
 
 import warnings
@@ -29,7 +29,7 @@ from sklearn.preprocessing import OneHotEncoder, RobustScaler
 warnings.filterwarnings("ignore")
 
 ROOT = Path(__file__).resolve().parents[2]
-ARQUIVO = ROOT / "dataset" / "healthsync_classificacao_v2.csv"
+ARQUIVO = ROOT / "dataset" / "healthsync_classificacao_v2.parquet"
 LIMIAR_HBA1C = 5.7
 SEMENTE = 42
 
@@ -117,7 +117,7 @@ def rotulo(nome):
 
 @lru_cache(maxsize=1)
 def carregar():
-    d = pd.read_csv(ARQUIVO, encoding="utf-8-sig")
+    d = pd.read_parquet(ARQUIVO)
     return d, (d["hba1c"] >= LIMIAR_HBA1C).astype(int)
 
 
@@ -311,7 +311,7 @@ layout = html.Div(
             "análise epidemiológica. Este simulador não substitui exame "
             "laboratorial nem avaliação médica.",
             className="cf-info"),
-        html.P("Fonte: dataset/healthsync_classificacao_v2.csv", className="cf-source"),
+        html.P("Fonte: dataset/healthsync_classificacao_v2.parquet", className="cf-source"),
     ],
     className="cf-page",
 )
@@ -331,7 +331,7 @@ layout = html.Div(
 def montar(modelo, versao):
     if not ARQUIVO.is_file():
         aviso = html.Div(
-            "Arquivo dataset/healthsync_classificacao_v2.csv não encontrado.",
+            "Arquivo dataset/healthsync_classificacao_v2.parquet não encontrado.",
             className="cf-empty")
         return aviso, None, None
     info = treinar(modelo, versao)

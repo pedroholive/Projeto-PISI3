@@ -29,8 +29,8 @@ import numpy as np
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
-CSV_CORE = RAIZ / "dataset" / "healthsync_nhanes_2021_2023_core.csv"
-SAIDA = RAIZ / "dataset" / "healthsync_classificacao_v2.csv"
+ARQ_CORE = RAIZ / "dataset" / "healthsync_nhanes_2021_2023_core.parquet"
+SAIDA = RAIZ / "dataset" / "healthsync_classificacao_v2.parquet"
 
 
 def ler_xpt(pasta, nome, colunas):
@@ -46,7 +46,7 @@ def ler_xpt(pasta, nome, colunas):
 
 def main(pasta):
     pasta = Path(pasta)
-    core = pd.read_csv(CSV_CORE, encoding="utf-8-sig")
+    core = pd.read_parquet(ARQ_CORE)
     n0 = len(core)
     core["SEQN"] = core["id_participante"].astype(int)
     assert core["SEQN"].is_unique, "id_participante repetido"
@@ -82,7 +82,7 @@ def main(pasta):
     d["tentou_perder_peso"] = d["WHQ070"].map({1.0: 1.0, 2.0: 0.0})
     d = d.drop(columns=["WHD020", "WHD050", "WHQ070", "SEQN"])
 
-    d.to_csv(SAIDA, index=False, encoding="utf-8-sig")
+    d.to_parquet(SAIDA, index=False, compression="snappy")
     print(f"Salvo: {SAIDA} ({d.shape[0]} linhas x {d.shape[1]} colunas)")
 
 

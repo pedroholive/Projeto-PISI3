@@ -63,9 +63,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import RobustScaler
 
 RAIZ = Path(__file__).resolve().parents[1]
-CSV_CORE = RAIZ / "dataset" / "healthsync_nhanes_2021_2023_core.csv"
-CSV_JEJUM = RAIZ / "dataset" / "healthsync_nhanes_2021_2023_fasting.csv"
-CSV_V2 = RAIZ / "dataset" / "healthsync_classificacao_v2.csv"
+ARQ_CORE = RAIZ / "dataset" / "healthsync_nhanes_2021_2023_core.parquet"
+ARQ_JEJUM = RAIZ / "dataset" / "healthsync_nhanes_2021_2023_fasting.parquet"
+ARQ_V2 = RAIZ / "dataset" / "healthsync_classificacao_v2.parquet"
 SAIDA = RAIZ / "resultados" / "classificacao_binaria"
 
 LIMIAR_HBA1C = 5.7
@@ -112,12 +112,12 @@ POPULACOES = ["todos", "sem_diagnostico"]
 
 def carregar(arquivo, populacao):
     caminho = {
-        "core": CSV_CORE,
-        "jejum": CSV_JEJUM,
-        "v2": CSV_V2,
+        "core": ARQ_CORE,
+        "jejum": ARQ_JEJUM,
+        "v2": ARQ_V2,
     }[arquivo]
 
-    df = pd.read_csv(caminho, encoding="utf-8-sig")
+    df = pd.read_parquet(caminho)
 
     df["sexo_homem"] = (df["sexo"] == "Homem").astype(float)
 
